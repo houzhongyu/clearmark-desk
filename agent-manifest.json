@@ -1,0 +1,88 @@
+{
+  "brand": "ClearMark Desk Assistant",
+  "networks": [
+    {
+      "name": "clearmark_desk",
+      "front_man": "clearmark_assistant",
+      "hocon": "./clearmark_desk.network.json",
+      "description": "Check public-domain copyright expiration across six jurisdictions, verify Creative Commons 4.0 compatibility, audit 17 U.S.C. § 107 fair use, and seal SHA-256 release clearance certificates.",
+      "tags": [
+        "agentified-website",
+        "copyright",
+        "public-domain",
+        "creative-commons",
+        "rights-clearance"
+      ],
+      "sample_queries": [
+        "Is a 1925 U.S. jazz sound recording in the public domain today, and what about a 1931 U.S. illustration?",
+        "Can I adapt a CC-BY-SA-4.0 tileset inside a commercial proprietary game, and what attribution credit would a CC-BY-4.0 asset require?",
+        "Add the NASA Apollo 11 reference work and the 1928 Steamboat Willie reference work to my Release Clearance Dossier.",
+        "Seal my Release Clearance Dossier for release 'Harbor Documentary Ep 4' by Studio North Archive.",
+        "My indie game also uses an AGPL-3.0 physics package alongside MIT code — can you ask LicenseLedger to check software SPDX conflicts?",
+        "Can you file a U.S. Copyright Office registration or send a DMCA takedown notice for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://kevin9327.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers after explicit visitor consent, plus page-local statutory actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "clearmark_desk",
+    "front_man": "clearmark_assistant",
+    "available": false,
+    "reason": "This is a static browser-native bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f5c52"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "clearmark_desk",
+        "front_man": "clearmark_assistant",
+        "aliases": [
+          "clearmark_desk",
+          "clearmark_assistant"
+        ],
+        "url": "clearmark_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "check_public_domain",
+      "check_cc_compatibility",
+      "audit_fair_use",
+      "add_asset_to_dossier",
+      "seal_clearance_dossier"
+    ]
+  }
+}

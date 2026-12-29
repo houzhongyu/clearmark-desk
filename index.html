@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClearMark Desk — Open Copyright, Public Domain &amp; Creative Commons Clearance</title>
+  <meta name="description" content="Deterministic browser-native copyright, public domain expiration, Creative Commons 4.0 compatibility, and 17 U.S.C. § 107 fair-use clearance desk for the Open Agentic Web.">
+  <meta name="theme-color" content="#0f5c52">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workbench">Skip to clearance workbench</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand-group">
+        <span class="brand-seal" aria-hidden="true">CM</span>
+        <div>
+          <p class="brand-name">ClearMark Desk</p>
+          <p class="brand-sub">Open Agentic Rights &amp; Public Domain Clearance</p>
+        </div>
+      </div>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="#workbench">Workbench</a>
+        <a href="#reference-works">Case Archive</a>
+        <a href="#dossier">Dossier <span id="nav-dossier-count" class="nav-pill">0</span></a>
+        <a href="#assistant">Agent Desk</a>
+        <a href="#interop">Open Web Spec</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Open Agentic Web · MVP Profile 0.3 · Zero-Key Workbench + BYOK Multi-Agent Desk</p>
+          <h1 id="hero-title">Clear public domain works and Creative Commons assets before you publish.</h1>
+          <p class="hero-lead">
+            Deterministic statutory code calculates copyright expiration across six jurisdictions, tests Creative Commons 4.0 compatibility, scores 17 U.S.C. § 107 fair-use risk, and seals a SHA-256 attribution certificate right in your browser.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#workbench">Run Clearance Check</a>
+            <a class="btn btn-secondary" href="#assistant">Ask the Agent Desk</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Key capabilities">
+          <div class="hero-stat-row">
+            <div class="hero-stat">
+              <span class="stat-num">6</span>
+              <span class="stat-label">Jurisdictions (US, EU, UK, CN, JP, CA + Berne Art. 7(8))</span>
+            </div>
+            <div class="hero-stat">
+              <span class="stat-num">9 × 7</span>
+              <span class="stat-label">Creative Commons 4.0 &amp; GPLv3 Compatibility Matrix</span>
+            </div>
+          </div>
+          <ul class="hero-checks">
+            <li><strong>Code decides statutes</strong> — the AI assistant gathers facts and explains citations, never guesses expiry dates.</li>
+            <li><strong>Private release drafts stay local</strong> — deny-by-default <code>sly_data</code> keeps unpublished titles and creator details off partner sites.</li>
+            <li><strong>Cross-origin SPDX handoff</strong> — delegates open-source software package audits to <a id="partner-license-ledger-link" href="https://kevin9327.github.io/license-ledger/" target="_blank" rel="noopener">LicenseLedger</a> only after your consent card.</li>
+          </ul>
+          <p id="desk-date-banner" class="date-banner">Evaluating statutory thresholds as of today.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="workbench" class="section-workbench" aria-labelledby="workbench-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Deterministic Statutory Engine · No AI Key Needed</p>
+            <h2 id="workbench-heading">Clearance Workbench</h2>
+          </div>
+          <div class="mode-tabs" role="tablist" aria-label="Clearance tool selector">
+            <button type="button" id="tab-pd" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-pd">1. Public Domain Term</button>
+            <button type="button" id="tab-cc" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-cc">2. CC 4.0 Compatibility</button>
+            <button type="button" id="tab-fu" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-fu">3. Fair Use § 107</button>
+          </div>
+        </div>
+
+        <div class="workbench-grid">
+          <div class="forms-column">
+            <!-- Mode 1: Public Domain -->
+            <form id="form-pd" class="calc-card" aria-labelledby="tab-pd" novalidate>
+              <h3>Public Domain &amp; Copyright Term Calculator</h3>
+              <p class="form-hint">Enter work metadata to compute exact statutory expiry under U.S. Title 17 (including the CLASSICS Act for sound recordings), EU/UK, China, Japan, or Canada.</p>
+              <div class="field-grid">
+                <div class="field field-wide">
+                  <label for="pd-title">Work title</label>
+                  <input id="pd-title" name="title" type="text" maxlength="100" value="1931 Periodical Illustration" required>
+                </div>
+                <div class="field">
+                  <label for="pd-jurisdiction">Target jurisdiction</label>
+                  <select id="pd-jurisdiction" name="jurisdiction">
+                    <option value="US">United States (17 U.S.C.)</option>
+                    <option value="EU">European Union (Dir. 2006/116/EC)</option>
+                    <option value="UK">United Kingdom (CDPA 1988)</option>
+                    <option value="CN">China (PRC Copyright Law Art. 23)</option>
+                    <option value="JP">Japan (Copyright Act Arts. 51–54)</option>
+                    <option value="CA">Canada (Copyright Act § 6)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pd-work-type">Work category</label>
+                  <select id="pd-work-type" name="workType">
+                    <option value="literary_visual">Literary, Visual Art, Photo or Score</option>
+                    <option value="sound_recording">Sound Recording (Master Audio)</option>
+                    <option value="audiovisual">Film or Audiovisual Work</option>
+                    <option value="corporate_work_for_hire">Corporate / Work Made for Hire</option>
+                    <option value="us_federal_gov">U.S. Federal Government Work (§ 105)</option>
+                    <option value="unpublished">Unpublished Work</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pd-pub-year">First publication year</label>
+                  <input id="pd-pub-year" name="publicationYear" type="number" min="1400" max="2030" value="1931" placeholder="e.g. 1928">
+                </div>
+                <div class="field">
+                  <label for="pd-death-year">Author death year (optional)</label>
+                  <input id="pd-death-year" name="authorDeathYear" type="number" min="1400" max="2030" value="1968" placeholder="Leave blank if living/unknown">
+                </div>
+                <div class="field field-wide">
+                  <label for="pd-origin">Country of origin (optional, for Berne Art. 7(8) Shorter Term)</label>
+                  <select id="pd-origin" name="originJurisdiction">
+                    <option value="">Same as target jurisdiction</option>
+                    <option value="US">United States</option>
+                    <option value="EU">European Union</option>
+                    <option value="UK">United Kingdom</option>
+                    <option value="CN">China</option>
+                    <option value="JP">Japan</option>
+                    <option value="CA">Canada</option>
+                  </select>
+                </div>
+              </div>
+              <p id="pd-error" class="form-error" role="alert"></p>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Calculate Statutory Status</button>
+                <button type="button" id="btn-pd-add" class="btn btn-secondary">Add Result to Dossier</button>
+              </div>
+            </form>
+
+            <!-- Mode 2: Creative Commons Compatibility -->
+            <form id="form-cc" class="calc-card" hidden aria-labelledby="tab-cc" novalidate>
+              <h3>Creative Commons 4.0 &amp; Open Asset Matrix</h3>
+              <p class="form-hint">Verify whether an open-licensed asset can ship under your target license, detect ShareAlike/NC/ND conflicts, and generate a compliant TASL attribution block.</p>
+              <div class="field-grid">
+                <div class="field field-wide">
+                  <label for="cc-title">Asset title</label>
+                  <input id="cc-title" name="title" type="text" maxlength="100" value="Open Isometric City Tileset" required>
+                </div>
+                <div class="field">
+                  <label for="cc-author">Creator / Rights holder</label>
+                  <input id="cc-author" name="author" type="text" maxlength="80" value="Maren Lindholm" required>
+                </div>
+                <div class="field">
+                  <label for="cc-url">Source URL (optional)</label>
+                  <input id="cc-url" name="sourceUrl" type="url" maxlength="200" value="https://commons.wikimedia.org/wiki/File:Example_Tileset.svg">
+                </div>
+                <div class="field">
+                  <label for="cc-source">Source asset license</label>
+                  <select id="cc-source" name="sourceLicense">
+                    <option value="PDM-1.0">Public Domain Mark 1.0</option>
+                    <option value="CC0-1.0">CC0 1.0 Universal</option>
+                    <option value="CC-BY-4.0">CC BY 4.0</option>
+                    <option value="CC-BY-SA-4.0" selected>CC BY-SA 4.0</option>
+                    <option value="CC-BY-NC-4.0">CC BY-NC 4.0</option>
+                    <option value="CC-BY-ND-4.0">CC BY-ND 4.0</option>
+                    <option value="CC-BY-NC-SA-4.0">CC BY-NC-SA 4.0</option>
+                    <option value="CC-BY-NC-ND-4.0">CC BY-NC-ND 4.0</option>
+                    <option value="ALL-RIGHTS-RESERVED">All Rights Reserved</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="cc-target">Your release license</label>
+                  <select id="cc-target" name="targetLicense">
+                    <option value="PROPRIETARY" selected>Proprietary / Commercial</option>
+                    <option value="CC0-1.0">CC0 1.0 Universal</option>
+                    <option value="CC-BY-4.0">CC BY 4.0</option>
+                    <option value="CC-BY-SA-4.0">CC BY-SA 4.0</option>
+                    <option value="CC-BY-NC-4.0">CC BY-NC 4.0</option>
+                    <option value="CC-BY-NC-SA-4.0">CC BY-NC-SA 4.0</option>
+                    <option value="GPL-3.0">GNU GPL-3.0 (One-way CC BY-SA 4.0)</option>
+                  </select>
+                </div>
+                <div class="field checkbox-row field-wide">
+                  <label><input id="cc-commercial" name="commercialUse" type="checkbox" checked> Commercial or monetized release</label>
+                  <label><input id="cc-adaptation" name="createAdaptation" type="checkbox" checked> Asset is cropped, remixed, or adapted</label>
+                </div>
+              </div>
+              <p id="cc-error" class="form-error" role="alert"></p>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Check Compatibility</button>
+                <button type="button" id="btn-cc-add" class="btn btn-secondary">Add Result to Dossier</button>
+              </div>
+            </form>
+
+            <!-- Mode 3: Fair Use -->
+            <form id="form-fu" class="calc-card" hidden aria-labelledby="tab-fu" novalidate>
+              <h3>17 U.S.C. § 107 Four-Factor Fair Use Screener</h3>
+              <p class="form-hint">Evaluate U.S. statutory fair-use risk factors before quoting, critiquing, or clipping copyrighted third-party material.</p>
+              <div class="field-grid">
+                <div class="field field-wide">
+                  <label for="fu-title">Referenced work</label>
+                  <input id="fu-title" name="title" type="text" maxlength="100" value="Documentary Archival News Clip (12s)" required>
+                </div>
+                <div class="field field-wide">
+                  <label for="fu-purpose">Factor 1 — Purpose &amp; character of your use</label>
+                  <select id="fu-purpose" name="purpose">
+                    <option value="commentary_criticism_parody">Commentary, criticism, or parody</option>
+                    <option value="nonprofit_education_research">Nonprofit education or academic research</option>
+                    <option value="news_reporting">News reporting</option>
+                    <option value="commercial_transformative">Commercial release with distinct transformative purpose</option>
+                    <option value="commercial_entertainment_repackaging">Commercial entertainment / background repackaging</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="fu-nature">Factor 2 — Nature of original work</label>
+                  <select id="fu-nature" name="originalNature">
+                    <option value="published_factual">Published factual / news / scientific</option>
+                    <option value="published_creative">Published creative (film, music, art)</option>
+                    <option value="unpublished_factual">Unpublished factual</option>
+                    <option value="unpublished_creative">Unpublished creative</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="fu-amount">Factor 3 — Amount &amp; substantiality</label>
+                  <select id="fu-amount" name="amountUsed">
+                    <option value="minimal_excerpt">Minimal excerpt strictly needed</option>
+                    <option value="moderate_portion">Moderate portion</option>
+                    <option value="heart_of_work">Qualitative "heart of the work"</option>
+                    <option value="entire_work">Entire work</option>
+                  </select>
+                </div>
+                <div class="field field-wide">
+                  <label for="fu-market">Factor 4 — Market substitution effect</label>
+                  <select id="fu-market" name="marketEffect">
+                    <option value="no_substitution">No substitution for original or licensing market</option>
+                    <option value="indirect_overlap">Indirect audience overlap</option>
+                    <option value="direct_licensing_market">Active stock/sync licensing market exists for this use</option>
+                    <option value="direct_substitute">Directly substitutes for buying/viewing the original</option>
+                  </select>
+                </div>
+              </div>
+              <p id="fu-error" class="form-error" role="alert"></p>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Run 4-Factor Audit</button>
+                <button type="button" id="btn-fu-add" class="btn btn-secondary">Add Result to Dossier</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Live Result Card -->
+          <div id="result-panel" class="result-card" aria-live="polite">
+            <div class="result-top">
+              <span id="result-badge" class="verdict-badge verdict-neutral">READY</span>
+              <span id="result-citation" class="citation-tag">17 U.S.C. § 304</span>
+            </div>
+            <h3 id="result-title">Run a statutory check to inspect rights status</h3>
+            <p id="result-summary" class="result-summary">Every calculation runs locally in deterministic JavaScript using codified copyright statutes and Creative Commons 4.0 rules.</p>
+            <dl id="result-metrics" class="result-dl"></dl>
+            <div id="result-details" class="result-details"></div>
+            <div id="result-credit-wrap" class="credit-box" hidden>
+              <p class="credit-label">Generated Attribution / Clearance Note</p>
+              <pre id="result-credit"></pre>
+            </div>
+            <p id="page-disclaimer" class="legal-note">ClearMark Desk provides deterministic statutory and license checks for creators and agents. It is not formal legal advice, cannot file Copyright Office registrations, cannot issue DMCA takedowns or counternotices, and cannot purchase commercial licenses.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reference-works" class="section-archive" aria-labelledby="archive-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">One-Click Archival Presets</p>
+            <h2 id="archive-heading">Verified Case Archive</h2>
+          </div>
+          <p class="section-note">Load real statutory boundary cases into the workbench or add them straight to your release dossier.</p>
+        </div>
+        <div id="reference-grid" class="archive-grid"></div>
+      </div>
+    </section>
+
+    <section id="dossier" class="section-dossier" aria-labelledby="dossier-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Versioned Pre-Publication Sign-Off · SHA-256 Attestation</p>
+            <h2 id="dossier-heading">Release Clearance Dossier</h2>
+          </div>
+          <div class="dossier-meta">
+            <span id="dossier-status-badge" class="verdict-badge verdict-neutral">EMPTY</span>
+            <span id="dossier-version-tag" class="citation-tag">Version 0</span>
+          </div>
+        </div>
+
+        <div class="dossier-grid">
+          <div class="dossier-list-card">
+            <div class="dossier-bar">
+              <h3>Queued Assets (<span id="dossier-count">0</span>)</h3>
+              <button type="button" id="btn-clear-dossier" class="btn-link">Clear queue</button>
+            </div>
+            <div id="dossier-items" class="dossier-items">
+              <p class="empty-copy">No assets queued yet. Evaluate any work above or ask the agent desk to add assets to your release dossier.</p>
+            </div>
+          </div>
+
+          <div class="seal-card">
+            <h3>Seal Clearance Certificate</h3>
+            <p class="form-hint">Locks the exact queued assets and version into a verifiable SHA-256 Clearance &amp; Attribution Certificate. Your project title and creator name stay browser-local.</p>
+            <form id="form-seal" novalidate>
+              <div class="field">
+                <label for="seal-release-title">Release / Project title</label>
+                <input id="seal-release-title" name="releaseTitle" type="text" maxlength="100" placeholder="e.g. Harbor Documentary Episode 4" required>
+              </div>
+              <div class="field">
+                <label for="seal-creator-name">Creator or publisher name</label>
+                <input id="seal-creator-name" name="creatorName" type="text" maxlength="80" placeholder="e.g. Studio North Archive" required>
+              </div>
+              <p id="seal-error" class="form-error" role="alert"></p>
+              <button type="submit" id="btn-seal-submit" class="btn btn-primary btn-full">Seal SHA-256 Clearance Certificate</button>
+            </form>
+            <div id="certificate-output" class="certificate-box" hidden>
+              <div class="cert-header">
+                <span class="cert-stamp">SEALED</span>
+                <code id="cert-code"></code>
+              </div>
+              <p id="cert-meta" class="cert-meta"></p>
+              <p class="credit-label">SHA-256 Digest</p>
+              <code id="cert-hash" class="cert-hash"></code>
+              <p class="credit-label">Ready-to-Publish Attribution Credit Sheet</p>
+              <pre id="cert-credits"></pre>
+              <div class="cert-actions">
+                <button type="button" id="btn-copy-cert" class="btn btn-secondary">Copy Certificate JSON</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant section-assistant" aria-labelledby="assistant-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Neuro SAN Browser Runtime · BYOK · Cross-Origin Composition</p>
+            <h2 id="assistant-heading">Ask ClearMark Desk</h2>
+          </div>
+        </div>
+        <p class="assistant-intro">Ask about public-domain expiry across six jurisdictions, Creative Commons 4.0 compatibility, 17 U.S.C. § 107 fair-use factors, add checked works to your dossier, seal a SHA-256 clearance certificate, or delegate open-source software SPDX checks to LicenseLedger after a consent card.</p>
+        <p class="assistant-note">Your messages and the page data the assistant reads go to the LLM provider you choose in AI model settings below. You confirm sealing a clearance certificate before it runs, and you approve any cross-origin partner call before contact.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the clearance workbench directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="interop" class="section-interop" aria-labelledby="interop-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Worldwide Agentic Web · MVP Profile 0.3</p>
+            <h2 id="interop-heading">Open Artifacts &amp; Peer Bridge</h2>
+          </div>
+        </div>
+        <div class="interop-grid">
+          <article class="interop-card">
+            <h3>Published Portable Network</h3>
+            <p>Two declarative Neuro SAN agents (<code>clearmark_assistant</code> + least-privilege <code>clearmark_registrar</code>) run directly in the visitor's browser with zero server-side agent execution.</p>
+            <ul class="artifact-links">
+              <li><a href="./agent-manifest.json">agent-manifest.json</a></li>
+              <li><a href="./clearmark_desk.network.json">clearmark_desk.network.json</a></li>
+              <li><a href="./links.json">links.json</a></li>
+            </ul>
+          </article>
+          <article class="interop-card">
+            <h3>Shared Read-Only Action Bridge</h3>
+            <p>Any open agentic website can call ClearMark Desk's network and invoke four public read-only statutory tools (<code>get_desk_state</code>, <code>check_public_domain</code>, <code>check_cc_compatibility</code>, <code>audit_fair_use</code>) via <code>bridge/action-bridge.html</code> with <code>callerOrigins: ["*"]</code>.</p>
+          </article>
+          <article class="interop-card">
+            <h3>Verified Cross-Origin Partner</h3>
+            <p>When a release mixes creative media with open-source software packages, ClearMark Desk asks <a href="https://kevin9327.github.io/license-ledger/" target="_blank" rel="noopener">LicenseLedger</a> on its own origin for SPDX/CVE dependency checks — strictly behind a consent card and closed <code>peer_policy</code>, with private <code>sly_data</code> blocked downstream.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>ClearMark Desk</strong> · Open Agentic Web Challenge · MIT License · Zero-server browser-native multi-agent rights clearance.</p>
+      <p id="footer-scope">Deterministic statutory calculators (US / EU / UK / CN / JP / CA + CC 4.0 + 17 U.S.C. § 107). Not legal counsel.</p>
+    </div>
+  </footer>
+</body>
+</html>

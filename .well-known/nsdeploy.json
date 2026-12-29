@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "clearmark_desk",
+      "front_man": "clearmark_assistant",
+      "aliases": [
+        "clearmark_desk",
+        "clearmark_assistant"
+      ],
+      "url": "clearmark_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
